@@ -4712,6 +4712,13 @@ body.game-menu-open {
   font-size: 0.98rem;
 }
 
+.menu-achievement-grid h3 span {
+  font-family: inherit;
+  font-size: inherit;
+  letter-spacing: normal;
+  text-transform: none;
+}
+
 .menu-achievement-grid p {
   margin: 0 0 7px;
   color: var(--menu-muted);
