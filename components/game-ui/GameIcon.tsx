@@ -1,4 +1,4 @@
-export type GameIconName =
+  export type GameIconName =
   | "diamond"
   | "crafting-table"
   | "nether-star"
@@ -13,7 +13,7 @@ export type GameIconName =
 const sizes = { sm: 16, md: 24, xl: 32, "2xl": 40 } as const;
 
 /** Empty alt marks icons beside a visible label as decorative. */
-export function GameIcon({
+export function GameIcon({    
   name,
   alt = "",
   size = "md",
