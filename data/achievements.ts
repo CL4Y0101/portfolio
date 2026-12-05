@@ -35,6 +35,14 @@ export const achievements: Achievement[] = [
     detail: "AquaSeq eDNA shrimp-disease early warning, with team Disubmit Kok Tir Aman Ajah.",
     featured: true,
   },
+  {
+    title: "2nd Place, Hackathon DeepTech",
+    issuer: "PLAY IT! PLUS · Politeknik Negeri Malang",
+    date: "November 2026",
+    detail:
+      "MilkGraph, an AI-assisted production planning and traceability system for dairy manufacturing, with team MILITANT WARRIORS.",
+    featured: true,
+  },
 ];
 
 export const leadership = {
@@ -72,7 +80,7 @@ export const achievementArchives: AchievementArchive[] = [
     },
     status: { en: "UNLOCKED", id: "TERBUKA" },
     tone: "light",
-    cover: "/images/achievements/pens-team-1.jpg",
+    cover: "/images/achievements/pens-cert-best-ui-ux.png",
     files: [
       {
         name: { en: "Best Design UI/UX certificate", id: "Sertifikat Best Design UI/UX" },
@@ -90,9 +98,9 @@ export const achievementArchives: AchievementArchive[] = [
         image: "/images/achievements/pens-team-1.jpg",
       },
       {
-        name: { en: "Team photo with Pak Aji at the backdrop", id: "Foto tim bersama Pak Aji di backdrop" },
+        name: { en: "Team photo at the backdrop (2)", id: "Foto tim di backdrop (2)" },
         meta: { en: "Team Positif dan Professional", id: "Tim Positif dan Professional" },
-        image: "/images/achievements/pens-pak-aji.jpg",
+        image: "/images/achievements/pens-team-2.jpg",
       },
     ],
   },
@@ -104,8 +112,13 @@ export const achievementArchives: AchievementArchive[] = [
     },
     status: { en: "GRAND FINALIST", id: "GRAND FINALIST" },
     tone: "dark",
-    cover: "/images/achievements/genohack-group.jpg",
+    cover: "/images/achievements/genohack-cert.jpg",
     files: [
+      {
+        name: { en: "GenoHack certificate", id: "Sertifikat GenoHack" },
+        meta: { en: "Certificate of Participation, ITB", id: "Sertifikat Partisipasi, ITB" },
+        image: "/images/achievements/genohack-cert.jpg",
+      },
       {
         name: { en: "Final day group photo", id: "Foto bersama final day" },
         meta: { en: "ITB auditorium", id: "Auditorium ITB" },
@@ -121,10 +134,42 @@ export const achievementArchives: AchievementArchive[] = [
         meta: { en: "Green jackets, GenoHack screen", id: "Jaket hijau, layar GenoHack" },
         image: "/images/achievements/genohack-team.jpg",
       },
+    ],
+  },
+  {
+    label: { en: "PLAY IT! PLUS 2026", id: "PLAY IT! PLUS 2026" },
+    meta: {
+      en: "2nd Place · MilkGraph · Malang, 28 Nov 2026",
+      id: "Juara 2 · MilkGraph · Malang, 28 Nov 2026",
+    },
+    status: { en: "2ND PLACE", id: "JUARA 2" },
+    tone: "light",
+    cover: "/images/achievements/playit-plus-sertifikat-trofi.jpg",
+    files: [
       {
-        name: { en: "GenoHack certificate", id: "Sertifikat GenoHack" },
-        meta: { en: "Hackathon Deeptech Genomik 2026", id: "Hackathon Deeptech Genomik 2026" },
-        image: "/images/achievements/genohack-cert.png",
+        name: { en: "Certificate, prize board, and trophy", id: "Sertifikat, papan hadiah, dan piala" },
+        meta: { en: "Team MILITANT WARRIORS", id: "Tim MILITANT WARRIORS" },
+        image: "/images/achievements/playit-plus-juara2.jpg",
+      },
+      {
+        name: { en: "Framed certificate and trophy", id: "Sertifikat berbingkai dan piala" },
+        meta: { en: "Juara 2, Industrialisasi", id: "Juara 2, Industrialisasi" },
+        image: "/images/achievements/playit-plus-sertifikat-trofi.jpg",
+      },
+      {
+        name: { en: "Team selfie with the prize board", id: "Selfie tim bareng papan hadiah" },
+        meta: { en: "Final day, Malang", id: "Hari final, Malang" },
+        image: "/images/achievements/playit-plus-selfie-tim.jpg",
+      },
+      {
+        name: { en: "On stage with the Polije flag", id: "Di panggung bareng bendera Polije" },
+        meta: { en: "Award moment", id: "Momen penyerahan" },
+        image: "/images/achievements/playit-plus-panggung.jpg",
+      },
+      {
+        name: { en: "Team photo with the Polije flag", id: "Foto tim bareng bendera Polije" },
+        meta: { en: "Team MILITANT WARRIORS", id: "Tim MILITANT WARRIORS" },
+        image: "/images/achievements/playit-plus-tim-bendera.jpg",
       },
     ],
   },

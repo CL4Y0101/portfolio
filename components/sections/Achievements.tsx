@@ -5,7 +5,7 @@ import { LocalizedText } from "@/components/ui/LocalizedText";
 import { GlassFolder } from "@/components/ui/glass-folder-cards";
 import { Milestone } from "@/components/motion/Milestone";
 
-const achievementIcons = [Trophy, Award, GraduationCap, GraduationCap, Medal];
+const achievementIcons = [Trophy, Award, GraduationCap, GraduationCap, Medal, Trophy];
 
 export function Achievements() {
   return (

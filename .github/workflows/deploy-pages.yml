@@ -72,6 +72,21 @@ jobs:
           git commit -m "chore: sync GitHub contribution data"
           git push
 
+      # On scheduled/manual runs, commit the refreshed snapshot back so the
+      # copy in the repo stays current too, not just the deployed site.
+      - name: Commit refreshed contribution data
+        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+        run: |
+          if git diff --quiet -- data/contributions.json; then
+            echo "Contribution data already up to date"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/contributions.json
+          git commit -m "chore: sync GitHub contribution data"
+          git push
+
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
         with:

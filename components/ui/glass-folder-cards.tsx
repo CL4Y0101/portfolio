@@ -106,7 +106,6 @@ export function GlassFolder({
         style={{ transitionDelay: `${appearDelay}ms` }}
       >
         <div className={styles.back} aria-hidden="true">
-          {/* eslint-disable-next-line @next/next/no-img-element -- static export with images.unoptimized; next/image adds no benefit */}
           {cover ? <img src={cover} alt="" loading="lazy" /> : null}
         </div>
 
@@ -116,6 +115,8 @@ export function GlassFolder({
             const style = {
               "--slot": slot,
               "--tilt": `${slot * 2}deg`,
+              // Locked sheets sit at the back of the closed stack so their
+              // text does not show through the glass over the folder label.
               zIndex: file.lockedNote ? 0 : i + 1,
             } as React.CSSProperties;
             if (file.lockedNote) {
@@ -145,7 +146,6 @@ export function GlassFolder({
                 onClick={() => setViewer(i)}
                 aria-label={file.name.en}
               >
-                {/* eslint-disable-next-line @next/next/no-img-element -- static export with images.unoptimized; next/image adds no benefit */}
                 {file.image ? <img src={file.image} alt="" loading="lazy" /> : null}
                 <span className={styles.fileName}><LocalizedText en={file.name.en} id={file.name.id} /></span>
                 {file.meta ? <span className={styles.fileMeta}><LocalizedText en={file.meta.en} id={file.meta.id} /></span> : null}
@@ -179,10 +179,11 @@ export function GlassFolder({
           </span>
         </div>
       </div>
-<div className={styles.caption}>
-    <p className={styles.captionLabel}><LocalizedText en={label.en} id={label.id} /></p>
-  {meta ? <p className={styles.captionMeta}><LocalizedText en={meta.en} id={meta.id} /></p> : null}
-</div>
+
+      <div className={styles.caption}>
+        <p className={styles.captionLabel}><LocalizedText en={label.en} id={label.id} /></p>
+        {meta ? <p className={styles.captionMeta}><LocalizedText en={meta.en} id={meta.id} /></p> : null}
+      </div>
 
       <Dialog open={viewer !== null} onClose={() => setViewer(null)} labelledBy={`${uid}-viewer-title`}>
         {viewerFile ? (
@@ -196,7 +197,6 @@ export function GlassFolder({
               </p>
             ) : viewerFile.image ? (
               <>
-                {/* eslint-disable-next-line @next/next/no-img-element -- static export with images.unoptimized; next/image adds no benefit */}
                 <img className={styles.viewerImg} src={viewerFile.image} alt={viewerFile.name.en} />
                 {viewerFile.meta ? (
                   <p className={styles.viewerNote}>
