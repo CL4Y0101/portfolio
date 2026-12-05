@@ -9,40 +9,86 @@ on:
     # skyline re-syncs even when nothing was pushed that week.
     - cron: "0 3 * * 1"
 
-permissions:
-  contents: write
-  pages: write
-  id-token: write
+permissions: {}
 
 concurrency:
   group: pages
   cancel-in-progress: true
 
 jobs:
-  build:
+  sync-snapshot:
+    if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
+    permissions:
+      contents: write
     runs-on: ubuntu-latest
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 20
+
+      - name: Sync contribution data
+        run: node scripts/sync-contributions.mjs
+        continue-on-error: true
+
+      - name: Push refreshed contribution data
+        run: |
+          if git diff --quiet -- data/contributions.json; then
+            echo "Contribution data already up to date"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/contributions.json
+          git commit -m "chore: sync GitHub contribution data"
+          git push
+        continue-on-error: true
+
+      - name: Upload contribution snapshot
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: contribution-snapshot
+          path: data/contributions.json
+
+  build:
+    if: ${{ always() && !cancelled() }}
+    needs: sync-snapshot
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+
+      - name: Setup Node.js
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with:
           node-version: 20
           cache: npm
 
       - name: Setup GitHub Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
         with:
           static_site_generator: next
 
       - name: Install dependencies
         run: npm ci
 
-      # Refresh the contribution snapshot before building so every deploy
-      # (push, manual, or the weekly scheduled run) ships current data.
-      # A failed scrape never blocks a deploy: the committed JSON is used.
-      - name: Sync contribution data
+      - name: Restore contribution snapshot
+        if: needs.sync-snapshot.result == 'success'
+        uses: actions/download-artifact@d3f86a106a0bac45b974a628896c90dbdf5c8093 # v4
+        with:
+          name: contribution-snapshot
+          path: data
+        continue-on-error: true
+
+      - name: Sync contribution data on push
+        if: github.event_name == 'push'
         run: npm run contributions:sync
         continue-on-error: true
 
@@ -57,42 +103,15 @@ jobs:
           NEXT_TELEMETRY_DISABLED: 1
           NEXT_BASE_PATH: ${{ vars.NEXT_BASE_PATH }}
 
-      # On scheduled/manual runs, commit the refreshed snapshot back so the
-      # copy in the repo stays current too, not just the deployed site.
-      - name: Commit refreshed contribution data
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-        run: |
-          if git diff --quiet -- data/contributions.json; then
-            echo "Contribution data already up to date"
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/contributions.json
-          git commit -m "chore: sync GitHub contribution data"
-          git push
-
-      # On scheduled/manual runs, commit the refreshed snapshot back so the
-      # copy in the repo stays current too, not just the deployed site.
-      - name: Commit refreshed contribution data
-        if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
-        run: |
-          if git diff --quiet -- data/contributions.json; then
-            echo "Contribution data already up to date"
-            exit 0
-          fi
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/contributions.json
-          git commit -m "chore: sync GitHub contribution data"
-          git push
-
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3
         with:
           path: ./out
 
   deploy:
+    permissions:
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -101,4 +120,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@d6db90164ac5ed86f2b6aed7e0febac5b3c0c03e # v4
