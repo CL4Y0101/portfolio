@@ -16,7 +16,7 @@ export function ProjectTechnologyExplorer({ project, projects }: { project: Proj
 
   return (
     <div className="technology-explorer">
-      <div className="technology-picker" aria-label={language === "id" ? "Jelajahi penggunaan teknologi" : "Explore technology usage"}>
+      <div className="technology-picker" role="group" aria-label={language === "id" ? "Jelajahi penggunaan teknologi" : "Explore technology usage"}>
         {project.technologies.map((technology) => (
           <button
             key={technology}

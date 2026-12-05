@@ -13,7 +13,7 @@ export function Footer() {
           </Link>
           <p><LocalizedText en="Software development, systems, and deployment." /></p>
         </div>
-        <div className="footer-links" aria-label="Footer links">
+        <div className="footer-links" role="group" aria-label="Footer links">
           <a href={profile.github} target="_blank" rel="noreferrer">
             GitHub <ArrowUpRight aria-hidden="true" size={14} />
           </a>

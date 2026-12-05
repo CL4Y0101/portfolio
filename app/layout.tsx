@@ -136,13 +136,16 @@ const personJsonLd = {
   ],
 };
 
+// Escaping "<" keeps a future data change from closing the script tag early.
+const jsonLdHtml = JSON.stringify(personJsonLd).replace(/</g, "\\u003c");
+
 export default function RootLayout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <html lang="en" suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable}`}>
       <head>
         <link rel="stylesheet" href={withBasePath("/vendor/mcicons/mcicons.css")} />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml }} />
       </head>
       <body>
         <MotionProvider />

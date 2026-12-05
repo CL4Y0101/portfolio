@@ -368,7 +368,7 @@ export function MainMenuScreen() {
               <span><LocalizedText en="Build real systems. Explore the work." /></span>
             </header>
 
-            <div className="main-menu-buttons" aria-label="Portfolio main menu">
+            <div className="main-menu-buttons" role="group" aria-label="Portfolio main menu">
               <GameMenuButton
                 icon="diamond"
                 variant="primary"
