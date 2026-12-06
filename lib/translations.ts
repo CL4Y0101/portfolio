@@ -114,7 +114,7 @@ const translations: Record<string, string> = {
   "Exit menu": "Keluar dari menu",
   "SESSION NOTICE / EXIT REQUESTED": "PEMBERITAHUAN / PERMINTAAN KELUAR",
   "Leaving already?": "Mau keluar sekarang?",
-  "There is no game to quit here. This is a developer portfolio—choose Start portfolio to explore the projects and experience behind it.": "Tidak ada permainan yang perlu ditutup. Ini adalah portfolio pengembang—pilih Mulai portfolio untuk melihat proyek dan pengalaman saya.",
+  "There is no game to quit here. This is a developer portfolio, choose Start portfolio to explore the projects and experience behind it.": "Tidak ada permainan yang perlu ditutup. Ini adalah portfolio pengembang, pilih Mulai portfolio untuk melihat proyek dan pengalaman saya.",
   "Stay on menu": "Tetap di menu",
   "Press Esc to return to the main menu.": "Tekan Esc untuk kembali ke menu utama.",
   "Explore the builds": "Jelajahi proyek",

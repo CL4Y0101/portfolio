@@ -10,7 +10,7 @@ export function ExitPrompt({ onBack, onStart }: { onBack: () => void; onStart: (
       <p className="exit-menu-kicker"><LocalizedText en="SESSION NOTICE / EXIT REQUESTED" /></p>
       <h2 id="menu-exit-title"><LocalizedText en="Leaving already?" /></h2>
       <p id="menu-exit-description">
-        <LocalizedText en="There is no game to quit here. This is a developer portfolio—choose Start portfolio to explore the projects and experience behind it." />
+        <LocalizedText en="There is no game to quit here. This is a developer portfolio, choose Start portfolio to explore the projects and experience behind it." />
       </p>
       <div className="exit-menu-actions">
         <GameMenuButton icon="diamond" variant="primary" onClick={onStart}><LocalizedText en="Start portfolio" /></GameMenuButton>

@@ -327,15 +327,15 @@ export function MainMenuScreen() {
     >
       <WorldBackground paused={paused} />
 
-      <div className="world-loading" role="status" aria-live="polite">
+      <div className="world-loading">
         {menuState === "entering" ? <>
           <div className="mc-grid" aria-hidden="true">
             {MC_CELLS.map((cell, index) => (
               <i key={index} className={cell.rank < filledCells ? `on tone-${cell.tone}` : undefined} />
             ))}
           </div>
-          <span className="mc-status"><LocalizedText en={ENTER_STAGES[enterStage].en} id={ENTER_STAGES[enterStage].id} /></span>
-          <span className="mc-percent" aria-hidden="true">{enterProgress}%</span>
+          <span className="mc-status" role="status" aria-live="polite"><LocalizedText en={ENTER_STAGES[enterStage].en} id={ENTER_STAGES[enterStage].id} /></span>
+          <span className="mc-percent">{enterProgress}%</span>
           <div className="mc-bar" aria-hidden="true">
             {Array.from({ length: MC_BAR_SEGMENT_COUNT }, (_, index) => (
               <span key={index} className={index < filledSegments ? "mc-seg on" : "mc-seg"} />

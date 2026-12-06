@@ -111,7 +111,8 @@ function SkillList({ label, skills }: { label: string; skills: string[] }) {
           const evidence = projects.filter((project) => project.technologies.some((technology) => technology.toLowerCase() === skill.toLowerCase()));
           return <li key={skill} className="inventory-item">
             <details onPointerEnter={(event) => { if (event.pointerType === "mouse") event.currentTarget.open = true; }}
-              onPointerLeave={(event) => { if (!event.currentTarget.contains(document.activeElement)) event.currentTarget.open = false; }}>
+              onPointerLeave={(event) => { if (!event.currentTarget.contains(document.activeElement)) event.currentTarget.open = false; }}
+              onBlur={(event) => { if (!event.currentTarget.contains(event.relatedTarget)) event.currentTarget.open = false; }}>
               <summary onFocus={(event) => { if (event.currentTarget.matches(":focus-visible")) event.currentTarget.parentElement?.setAttribute("open", ""); }}><LocalizedText en={skill} /></summary>
               <div className="inventory-evidence">
                 <strong><LocalizedText en={label} /></strong>

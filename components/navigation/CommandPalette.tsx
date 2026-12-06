@@ -144,6 +144,12 @@ export function CommandPalette({ open, onOpen, onClose }: CommandPaletteProps) {
     `${command.label} ${command.keywords}`.toLowerCase().includes(normalizedQuery),
   );
 
+  const activeCommandId = filteredCommands[selectedIndex]?.id;
+
+  useEffect(() => {
+    if (open && activeCommandId) document.getElementById(`command-${activeCommandId}`)?.scrollIntoView({ block: "nearest" });
+  }, [open, activeCommandId]);
+
   async function execute(command: Command | undefined) {
     if (!command) return;
     const result = await command.run();
@@ -211,6 +217,7 @@ export function CommandPalette({ open, onOpen, onClose }: CommandPaletteProps) {
                 id={`command-${command.id}`}
                 type="button"
                 role="option"
+                tabIndex={-1}
                 aria-selected={index === selectedIndex}
                 onMouseEnter={() => setSelectedIndex(index)}
                 onClick={() => void execute(command)}

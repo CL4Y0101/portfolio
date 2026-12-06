@@ -14,6 +14,7 @@
 import * as React from "react";
 import { Dialog } from "@/components/ui/Dialog";
 import { LocalizedText } from "@/components/ui/LocalizedText";
+import { useLanguage } from "@/components/ui/useLanguage";
 import styles from "./glass-folder-cards.module.css";
 
 export type LocalText = { en: string; id: string };
@@ -65,6 +66,8 @@ export function GlassFolder({
   className,
 }: GlassFolderProps) {
   const uid = React.useId().replace(/:/g, "");
+  const language = useLanguage();
+  const localized = (text: LocalText) => (language === "id" ? text.id : text.en);
   const stageRef = React.useRef<HTMLDivElement>(null);
   const [open, setOpen] = React.useState(defaultOpen);
   const [inView, setInView] = React.useState(!appear);
@@ -127,8 +130,9 @@ export function GlassFolder({
                   type="button"
                   className={`${styles.file} ${styles.locked}`}
                   style={style}
+                  tabIndex={open ? 0 : -1}
                   onClick={() => setViewer(i)}
-                  aria-label={file.name.en}
+                  aria-label={localized(file.name)}
                 >
                   <span className={styles.lockFace}>
                     <LocalizedText en="LOCKED" id="TERKUNCI" />
@@ -144,8 +148,9 @@ export function GlassFolder({
                 type="button"
                 className={styles.file}
                 style={style}
+                tabIndex={open ? 0 : -1}
                 onClick={() => setViewer(i)}
-                aria-label={file.name.en}
+                aria-label={localized(file.name)}
               >
                 {/* eslint-disable-next-line @next/next/no-img-element -- static export with images.unoptimized; next/image adds no benefit */}
                 {file.image ? <img src={file.image} alt="" loading="lazy" /> : null}
@@ -161,7 +166,7 @@ export function GlassFolder({
           role="button"
           tabIndex={0}
           aria-expanded={open}
-          aria-label={label.en}
+          aria-label={localized(label)}
           onClick={() => setOpen((v) => !v)}
           onKeyDown={(e) => {
             if (e.key === "Enter" || e.key === " ") {

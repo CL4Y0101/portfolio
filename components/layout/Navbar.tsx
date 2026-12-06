@@ -38,6 +38,7 @@ export function Navbar() {
   const navShellRef = useRef<HTMLElement>(null);
   const navLinksRef = useRef<HTMLDivElement>(null);
   const expandButtonRef = useRef<HTMLButtonElement>(null);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
 
   const openPalette = useCallback(() => {
     setIsOpen(false);
@@ -51,11 +52,14 @@ export function Navbar() {
 
   useEffect(() => {
     function handleEscape(event: KeyboardEvent) {
-      if (event.key === "Escape") setIsOpen(false);
+      if (event.key === "Escape" && isOpen) {
+        setIsOpen(false);
+        if (navLinksRef.current?.contains(document.activeElement)) menuButtonRef.current?.focus();
+      }
     }
     window.addEventListener("keydown", handleEscape);
     return () => window.removeEventListener("keydown", handleEscape);
-  }, []);
+  }, [isOpen]);
 
   useEffect(() => {
     let frame = 0;
@@ -148,7 +152,7 @@ export function Navbar() {
   return (
     <header className={`site-header ${ui.hud}`} data-scrolled={isScrolled ? "true" : "false"} data-world-entry>
       <nav className="shell nav-shell" ref={navShellRef} data-collapsed={isCollapsed ? "true" : "false"} aria-label="Primary navigation">
-        <Link className="site-brand" href="/portfolio#home" aria-label={`${profile.shortName} — ${label("Home")}`} inert={isCollapsed} aria-hidden={isCollapsed || undefined} onClick={() => setIsOpen(false)}>
+        <Link className="site-brand" href="/portfolio#home" aria-label={`${profile.shortName}, ${label("Home")}`} inert={isCollapsed} aria-hidden={isCollapsed || undefined} onClick={() => setIsOpen(false)}>
           <span className="brand-avatar"><Image src={profile.profileImage} alt="" width={40} height={40} priority /></span>
           <span className="brand-copy">
             <strong>{profile.shortName}</strong>
@@ -193,6 +197,7 @@ export function Navbar() {
           <LanguageToggle />
           <ThemeToggle />
           <button
+            ref={menuButtonRef}
             className="icon-button menu-button"
             type="button"
             aria-expanded={isOpen}
