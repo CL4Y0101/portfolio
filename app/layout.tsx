@@ -49,10 +49,10 @@ export const metadata: Metadata = {
       "Production web development, backend systems, cloud infrastructure, and practical software products.",
     images: [
       {
-        url: "/images/projects/kandu-production.png",
-        width: 1440,
-        height: 1000,
-        alt: "KandU Campus Platform, selected work by Aditya Fadni Athaullah",
+        url: "/images/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: "Aditya Fadni Athaullah, Software Developer based in Jember, Indonesia",
       },
     ],
   },
@@ -60,7 +60,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Aditya Fadni Athaullah | Software Developer Portfolio",
     description: "Production web development, backend systems, cloud infrastructure, and practical software products.",
-    images: ["/images/projects/kandu-production.png"],
+    images: ["/images/og-image.png"],
   },
 };
 
@@ -121,6 +121,18 @@ const personJsonLd = {
     "@type": "CollegeOrUniversity",
     name: "Politeknik Negeri Jember",
   },
+  jobTitle: "Software Developer",
+  worksFor: {
+    "@type": "Organization",
+    name: "KandU Campus Platform",
+    url: "https://campus.kandu.kr",
+  },
+  award: [
+    "2nd Place, Hackathon DeepTech PLAY IT! PLUS 2026 (Politeknik Negeri Malang)",
+    "Best Design UI/UX, Hackathon PENS 2026",
+    "Grand Finalist Top 9, GenoHack 2026 (Institut Teknologi Bandung)",
+    "Rank #1, English Proficiency Test 2025, Politeknik Negeri Jember (148/150)",
+  ],
   sameAs: [profile.github, profile.linkedin],
   knowsAbout: [
     "Next.js",
