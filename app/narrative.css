@@ -72,6 +72,9 @@ body:has(.main-menu-root) .hero-entry { animation-play-state: paused; }
 .portfolio-story #achievements::before { content: "CHUNK 05 / MILESTONES"; }
 .portfolio-story #about::before { content: "CHUNK 06 / PROFILE"; }
 .portfolio-story #contact::before { content: "CHUNK 07 / END PORTAL"; }
+html[data-language="id"] .portfolio-story #achievements::before { content: "BAGIAN 05 / PENCAPAIAN"; }
+html[data-language="id"] .portfolio-story #about::before { content: "BAGIAN 06 / PROFIL"; }
+html[data-language="id"] .portfolio-story #contact::before { content: "BAGIAN 07 / PORTAL AKHIR"; }
 .inventory-explorer .capability-tabs button { border: 1px solid var(--line); box-shadow: inset 0 -3px var(--line); margin-bottom: 6px; transition: background var(--motion-focus), border-color var(--motion-focus); }
 .inventory-explorer .capability-tabs button:is(:hover, :focus-visible, [aria-selected="true"]) { border-color: var(--accent); background: var(--accent-soft); }
 .inventory-explorer .skill-list { align-items: start; }

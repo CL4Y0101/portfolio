@@ -1924,6 +1924,12 @@ body {
 #skills::before { content: "CHUNK 04 / CAPABILITIES"; }
 #about::before { content: "CHUNK 05 / PROFILE"; }
 #achievements::before { content: "CHUNK 06 / MILESTONES"; }
+
+html[data-language="id"] #work::before { content: "BAGIAN 02 / KARYA"; }
+html[data-language="id"] #experience::before { content: "BAGIAN 03 / PERJALANAN"; }
+html[data-language="id"] #skills::before { content: "BAGIAN 04 / KEAHLIAN"; }
+html[data-language="id"] #about::before { content: "BAGIAN 05 / PROFIL"; }
+html[data-language="id"] #achievements::before { content: "BAGIAN 06 / PENCAPAIAN"; }
 #contact::before { content: "BEACON / CONTACT"; color: #8fbcb1; }
 
 .site-header {

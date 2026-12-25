@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import type { ReactNode } from "react";
+import { DocumentTitle } from "@/components/layout/DocumentTitle";
 import { Footer } from "@/components/layout/Footer";
 import { MainMenuScreen } from "@/components/game-menu/MainMenuScreen";
 import { Navbar } from "@/components/layout/Navbar";
@@ -179,6 +180,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml }} />
       </head>
       <body>
+        <DocumentTitle />
         <MotionProvider />
         <MainMenuScreen />
         <AchievementToast />

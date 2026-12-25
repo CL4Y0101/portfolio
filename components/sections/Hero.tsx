@@ -12,7 +12,7 @@ export function Hero() {
     <section className="hero-section" id="home" aria-labelledby="hero-title" data-world-entry>
       <HeroMotion />
       <div className="shell spawn-hud hero-entry">
-        <span>WORLD / PORTFOLIO</span>
+        <span><LocalizedText en="WORLD / PORTFOLIO" /></span>
         <span><LocalizedText en="Player" id="Pemain" />: {profile.shortName}</span>
         <span><LocalizedText en="Open source developer, CTO" id="Pengembang open source, CTO" /></span>
         <span><LocalizedText en="Base: Jember · Building products" id="Basis: Jember · Membangun produk" /></span>

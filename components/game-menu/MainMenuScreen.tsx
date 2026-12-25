@@ -419,7 +419,7 @@ export function MainMenuScreen() {
             </div>
 
             <footer className="main-menu-footer">
-              <span>WORLD / PORTFOLIO</span>
+              <span><LocalizedText en="WORLD / PORTFOLIO" /></span>
               <span><kbd>↑</kbd><kbd>↓</kbd> <LocalizedText en="Select" />&nbsp;&nbsp; <kbd>Enter</kbd> <LocalizedText en="Confirm" />&nbsp;&nbsp; <kbd>Esc</kbd> <LocalizedText en="Back" /></span>
               <span>v2.0 · ONLINE</span>
             </footer>

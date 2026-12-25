@@ -156,7 +156,7 @@ export function Navbar() {
           <span className="brand-avatar"><Image src={profile.profileImage} alt="" width={40} height={40} priority /></span>
           <span className="brand-copy">
             <strong>{profile.shortName}</strong>
-            <small>WORLD / PORTFOLIO</small>
+            <small><LocalizedText en="WORLD / PORTFOLIO" /></small>
           </span>
         </Link>
 

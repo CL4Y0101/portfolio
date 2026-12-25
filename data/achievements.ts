@@ -115,9 +115,9 @@ export const achievementArchives: AchievementArchive[] = [
     label: { en: "GenoHack 2026 · ITB", id: "GenoHack 2026 · ITB" },
     meta: {
       en: "Grand Finalist, Top 9 · AquaSeq · Bandung, 23 to 25 Oct 2026",
-      id: "Grand Finalist 9 Besar · AquaSeq · Bandung, 23 s/d 25 Okt 2026",
+      id: "Finalis 9 Besar · AquaSeq · Bandung, 23 s/d 25 Okt 2026",
     },
-    status: { en: "GRAND FINALIST", id: "GRAND FINALIST" },
+    status: { en: "GRAND FINALIST", id: "FINALIS" },
     tone: "dark",
     cover: "/images/achievements/genohack-cert.jpg",
     files: [
