@@ -1184,7 +1184,7 @@ h3 {
 }
 
 .repo-card li strong,
-.repo-card li span {
+.repo-card li div > span {
   display: block;
 }
 
@@ -1193,7 +1193,7 @@ h3 {
   font-size: 0.91rem;
 }
 
-.repo-card li span {
+.repo-card li div > span {
   color: var(--muted);
   font-family: var(--font-geist-mono), monospace;
   font-size: 0.66rem;

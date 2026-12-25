@@ -9,10 +9,11 @@ import { Hero } from "@/components/sections/Hero";
 import { OpenSource } from "@/components/sections/OpenSource";
 import { Skills } from "@/components/sections/Skills";
 import { MinecraftRidges } from "@/components/ui/minecraft-ridges";
+import { profile } from "@/data/profile";
 import { SITE_URL } from "@/lib/constants";
 
 export const metadata: Metadata = {
-  title: "Portfolio",
+  title: profile.headline,
   description:
     "Selected work, experience, and skills of Aditya Fadni Athaullah: production web development, backend systems, cloud infrastructure, and practical software products.",
   alternates: { canonical: `${SITE_URL}/portfolio` },

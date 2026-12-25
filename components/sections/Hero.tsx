@@ -1,4 +1,4 @@
-import { ArrowDownRight, Download, MapPin } from "lucide-react";
+import { ArrowDownRight, Download, Mail, MapPin } from "lucide-react";
 import Image from "next/image";
 import { profile } from "@/data/profile";
 import { Button } from "@/components/ui/Button";
@@ -14,12 +14,11 @@ export function Hero() {
       <div className="shell spawn-hud hero-entry">
         <span>WORLD / PORTFOLIO</span>
         <span><LocalizedText en="Player" id="Pemain" />: {profile.shortName}</span>
-        <span><LocalizedText en="Role: Software Developer" id="Peran: Pengembang Perangkat Lunak" /></span>
+        <span><LocalizedText en="Open source developer, CTO" id="Pengembang open source, CTO" /></span>
         <span><LocalizedText en="Base: Jember · Building products" id="Basis: Jember · Membangun produk" /></span>
       </div>
       <div className="shell hero-grid">
         <div className="hero-copy">
-          <p className="eyebrow hero-entry hero-entry-1"><LocalizedText en={profile.eyebrow} /></p>
           <RevealText as="h1" id="hero-title" text={profile.name} mode="entrance" delay={110} />
           <RevealText as="p" className="hero-statement" text={profile.headline} mode="entrance" delay={210} stagger={36} />
           <p className="hero-intro hero-entry hero-entry-4"><LocalizedText en={profile.introduction} /></p>
@@ -31,6 +30,9 @@ export function Hero() {
             <CvDownloadLink className="button button-secondary">
               <LocalizedText en="Download CV" /> <Download aria-hidden="true" size={17} />
             </CvDownloadLink>
+            <Button href="#contact" variant="quiet">
+              <LocalizedText en="Contact" id="Kontak" /> <Mail aria-hidden="true" size={17} />
+            </Button>
           </div>
 
           <div className="hero-location hero-entry hero-entry-6">
@@ -54,7 +56,7 @@ export function Hero() {
           </div>
           <div className="focus-card">
             <span className="focus-index"><LocalizedText en="Current focus / 2026" /></span>
-            <strong>KandU Campus Platform</strong>
+            <strong>CTO, K&U Campus Platform</strong>
             <p>Next.js · Firebase · Linux deployment</p>
           </div>
         </aside>

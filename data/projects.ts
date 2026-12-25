@@ -4,11 +4,11 @@ import type { Project } from "@/lib/types";
 export const projects: Project[] = [
   {
     slug: "kandu",
-    title: "KandU Campus Platform",
+    title: "K&U Campus Platform",
     subtitle: "Multi-campus platform for international students in South Korea.",
     description:
       "Production web work spanning reusable campus experiences, Firebase-backed information, automated data pipelines, and Linux deployment environments.",
-    role: "Web Developer — Frontend & Backend",
+    role: "CTO",
     period: "2026 — Present",
     status: "production",
     statusLabel: "Production · Active Development",
@@ -69,7 +69,7 @@ export const projects: Project[] = [
     screenshots: [
       {
         src: withBasePath("/images/projects/kandu-production.png"),
-        alt: "KandU Campus Platform production homepage showing campus search and university information",
+        alt: "K&U Campus Platform production homepage showing campus search and university information",
         caption: "Production campus discovery experience",
       },
       {

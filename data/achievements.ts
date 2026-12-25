@@ -36,11 +36,18 @@ export const achievements: Achievement[] = [
     featured: true,
   },
   {
-    title: "2nd Place, Hackathon DeepTech",
-    issuer: "PLAY IT! PLUS · Politeknik Negeri Malang",
+    title: "2nd Place, Digitalisasi AI pada Industrialisasi",
+    issuer: "Play IT! PLUS Hackathon Deeptech, Politeknik Negeri Malang",
     date: "November 2026",
     detail:
       "MilkGraph, an AI-assisted production planning and traceability system for dairy manufacturing, with team MILITANT WARRIORS.",
+    featured: true,
+  },
+  {
+    title: "1st Place, Duluin Innovation Summit 2026",
+    issuer: "Duluin Innovation Summit 2026, Bandung",
+    date: "23 December 2026",
+    detail: "Team PANTARA (O2G Imperial). Faculty advisor: Aji Seto Arifianto.",
     featured: true,
   },
 ];

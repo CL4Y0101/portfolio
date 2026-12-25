@@ -3,10 +3,8 @@ import { withBasePath } from "@/lib/constants";
 export const profile = {
   name: "Aditya Fadni Athaullah",
   shortName: "Aditya Fadni",
-  eyebrow: "Software Developer · Informatics Engineering Student",
-  headline: "Web products that work in the real world.",
-  introduction:
-    "I build web products, connect the data behind them, and help keep them online.",
+  headline: "Open source developer and CTO of K&U Campus Platform",
+  introduction: "I'm in my fifth semester of Informatics Engineering at Politeknik Negeri Jember.",
   supportingText:
     "Currently contributing to production web development, Firebase-backed systems, Linux deployment, and a multi-campus platform while studying at Politeknik Negeri Jember.",
   location: "Jember, Indonesia",

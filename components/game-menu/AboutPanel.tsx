@@ -23,12 +23,12 @@ export function AboutPanel({ onBack, onEnter }: { onBack: () => void; onEnter: (
           <Image src={profile.profileImage} alt={`Minecraft-style pixel portrait of ${profile.name}`} width={560} height={742} priority sizes="(max-width: 700px) 42vw, 260px" />
         </div>
         <div className="menu-profile-copy">
-          <p className="menu-profile-role"><LocalizedText en="Software Developer · Informatics Engineering Student" /></p>
+          <p className="menu-profile-role"><LocalizedText en={profile.headline} /></p>
           <h3>{profile.name}</h3>
           <p><LocalizedText en={profile.supportingText} /></p>
           <dl>
             <div><dt><LocalizedText en="Education" /></dt><dd>{education[0]?.institution} · <LocalizedText en={education[0]?.program ?? ""} /></dd></div>
-            <div><dt><LocalizedText en="Current focus" /></dt><dd>KandU Campus Platform · Next.js, Firebase, <LocalizedText en="and Linux deployment" /></dd></div>
+            <div><dt><LocalizedText en="Current focus" /></dt><dd>K&U Campus Platform, Next.js, Firebase, <LocalizedText en="and Linux deployment" /></dd></div>
             <div><dt><LocalizedText en="Location" /></dt><dd>{profile.location}</dd></div>
           </dl>
           <div className="menu-social-links">

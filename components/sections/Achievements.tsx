@@ -14,13 +14,12 @@ export function Achievements() {
         <SectionHeading
           eyebrow="Achievements"
           titleId="achievements-title"
-          title="Verified milestones."
-          description="Results and formal credentials, kept specific."
+          title="Awards and credentials"
         />
 
         <div className="achievements-grid" data-scroll-reveal="stagger">
           {achievements.map((achievement, index) => {
-            const Icon = achievementIcons[index];
+            const Icon = achievementIcons[index] ?? Trophy;
             return (
               <Milestone featured={achievement.featured} key={achievement.title}>
                 <Icon aria-hidden="true" size={22} />

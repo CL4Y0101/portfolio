@@ -28,14 +28,16 @@ const geistMono = Geist_Mono({
   display: "swap",
 });
 
+const profileTitle = `${profile.name}, ${profile.headline}`;
+
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Aditya Fadni Athaullah | Software Developer Portfolio",
+    default: profileTitle,
     template: "%s | Aditya Fadni Athaullah",
   },
   description:
-    "Portfolio of Aditya Fadni Athaullah, an Informatics Engineering student and software developer working with Next.js, backend systems, Firebase, cloud infrastructure, networking, and production web applications.",
+    "Aditya Fadni Athaullah, open source developer, CTO of K&U Campus Platform, and fifth-semester Informatics Engineering student at Politeknik Negeri Jember.",
   authors: [{ name: profile.name, url: SITE_URL }],
   creator: profile.name,
   alternates: { canonical: SITE_URL },
@@ -44,7 +46,7 @@ export const metadata: Metadata = {
     locale: "en_US",
     url: SITE_URL,
     siteName: `${profile.name} Portfolio`,
-    title: "Aditya Fadni Athaullah | Software Developer Portfolio",
+    title: profileTitle,
     description:
       "Production web development, backend systems, cloud infrastructure, and practical software products.",
     images: [
@@ -52,13 +54,13 @@ export const metadata: Metadata = {
         url: "/images/projects/kandu-production.png",
         width: 1440,
         height: 1000,
-        alt: "KandU Campus Platform, selected work by Aditya Fadni Athaullah",
+        alt: "K&U Campus Platform, selected work by Aditya Fadni Athaullah",
       },
     ],
   },
   twitter: {
     card: "summary_large_image",
-    title: "Aditya Fadni Athaullah | Software Developer Portfolio",
+    title: profileTitle,
     description: "Production web development, backend systems, cloud infrastructure, and practical software products.",
     images: ["/images/projects/kandu-production.png"],
   },

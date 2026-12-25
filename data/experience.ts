@@ -3,8 +3,8 @@ import type { Experience } from "@/lib/types";
 export const experience: Experience[] = [
   {
     id: "kandu",
-    organization: "KandU / Korea & You",
-    role: "Web Developer — Frontend & Backend",
+    organization: "K&U Campus Platform",
+    role: "CTO",
     period: "2026 — Present",
     location: "Remote · South Korea-based product team",
     summary:

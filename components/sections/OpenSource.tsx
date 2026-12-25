@@ -1,36 +1,47 @@
-import type { CSSProperties } from "react";
 import { ArrowUpRight, GitBranch, GitFork } from "lucide-react";
 import { projects } from "@/data/projects";
 import { profile } from "@/data/profile";
-import { ContributionSkylineLocalized } from "@/components/ui/ContributionSkylineLocalized";
 import { LocalizedText } from "@/components/ui/LocalizedText";
 import { SectionHeading } from "@/components/ui/SectionHeading";
-import { getContributionDays, getContributionsAsOf } from "@/lib/github-contributions";
-import styles from "@/components/ui/contribution-graph.module.css";
 
-const publicProjects = projects.filter((project) => project.links.some((link) => link.kind === "repository"));
+const selectedRepositories = [
+  {
+    name: "amrender-rs",
+    url: "https://github.com/CL4Y0101/amrender-rs",
+    description: {
+      en: "A clean-room Alight Motion preset renderer in Rust. It supports 70 of 315 effect types. In a benchmark on a machine without a GPU, it was 5.2 times as fast as the web route.",
+      id: "Renderer preset Alight Motion yang dibuat secara clean-room dengan Rust. Mendukung 70 dari 315 tipe efek. Dalam benchmark di mesin tanpa GPU, renderer ini 5,2 kali lebih cepat dari jalur web.",
+    },
+  },
+  {
+    name: "BacaAI",
+    url: "https://github.com/CL4Y0101/bacaai",
+    description: {
+      en: "An open source Chrome extension.",
+      id: "Ekstensi Chrome open source.",
+    },
+  },
+  ...projects.flatMap((project) => {
+    const repository = project.links.find((link) => link.kind === "repository");
+    if (!repository) return [];
 
-// Maps the skyline's theme variables onto the portfolio design tokens so the
-// canvas picks up light/dark mode (it watches `data-theme` on <html>).
-const skylineTheme = {
-  "--color-background": "var(--background-raised)",
-  "--color-foreground": "var(--text)",
-  "--color-border": "var(--line)",
-  "--color-muted-foreground": "var(--muted)",
-} as CSSProperties;
+    const technologies = project.technologies.slice(0, 3).join(", ");
+    return [{
+      name: project.title,
+      url: repository.url,
+      description: { en: technologies, id: technologies },
+    }];
+  }),
+];
 
 export function OpenSource() {
-  const days = getContributionDays();
-  const asOf = getContributionsAsOf();
-
   return (
     <section className="section section-tinted" aria-labelledby="open-source-title">
       <div className="shell open-source-grid">
         <SectionHeading
           eyebrow="GitHub / Open source"
           titleId="open-source-title"
-          title="Selected public code."
-          description="Relevant repositories, linked directly to the work."
+          title="Selected repositories"
         />
         <div className="repo-card" data-scroll-reveal>
           <div className="repo-card-top">
@@ -40,43 +51,19 @@ export function OpenSource() {
             </a>
           </div>
           <ul data-scroll-reveal="stagger">
-            {publicProjects.map((project) => {
-              const repository = project.links.find((link) => link.kind === "repository");
-              return (
-                <li key={project.slug}>
-                  <GitBranch aria-hidden="true" size={17} />
-                  <div>
-                    <strong>{project.title}</strong>
-                    <span>{project.technologies.slice(0, 3).join(" · ")}</span>
-                  </div>
-                  <a href={repository?.url} target="_blank" rel="noreferrer" aria-label={`Open ${project.title} repository`}>
-                    <ArrowUpRight aria-hidden="true" size={17} />
-                  </a>
-                </li>
-              );
-            })}
+            {selectedRepositories.map(({ name, url, description }) => (
+              <li key={url}>
+                <GitBranch aria-hidden="true" size={17} />
+                <div>
+                  <strong>{name}</strong>
+                  <span><LocalizedText {...description} /></span>
+                </div>
+                <a href={url} target="_blank" rel="noreferrer" aria-label={name}>
+                  <ArrowUpRight aria-hidden="true" size={17} />
+                </a>
+              </li>
+            ))}
           </ul>
-        </div>
-        <div className={styles.panel} data-scroll-reveal>
-          <div style={skylineTheme}>
-            <ContributionSkylineLocalized days={days} asOf={asOf ?? undefined} />
-          </div>
-          <p className={styles.source}>
-            {asOf ? (
-              <LocalizedText
-                en={`Activity shown on GitHub through ${asOf}. `}
-                id={`Aktivitas yang ditampilkan GitHub hingga ${asOf}. `}
-              />
-            ) : (
-              <LocalizedText
-                en="Contribution data is temporarily unavailable. "
-                id="Data kontribusi sementara tidak tersedia. "
-              />
-            )}
-            <a href={profile.github} target="_blank" rel="noreferrer">
-              <LocalizedText en="View profile" id="Lihat profil" />
-            </a>
-          </p>
         </div>
       </div>
     </section>

@@ -16,7 +16,7 @@ export const projectCopyId: Record<string, ProjectCopy> = {
   kandu: {
     subtitle: "Platform multi-kampus untuk mahasiswa internasional di Korea Selatan.",
     description: "Pengembangan web produksi yang mencakup pengalaman kampus yang dapat digunakan ulang, informasi berbasis Firebase, otomasi data, dan deployment Linux.",
-    role: "Pengembang Web — Frontend & Backend",
+    role: "CTO",
     primaryContribution: "Membangun dan memelihara pengalaman kampus yang dapat digunakan ulang, integrasi backend, alur data otomatis, dan lingkungan deployment produksi.",
     problem: "Mahasiswa internasional membutuhkan informasi kampus yang mudah digunakan dan konsisten, sementara setiap universitas memiliki data serta kebutuhan berbeda.",
     solution: "KandU menggunakan pola multi-kampus yang dapat digunakan ulang sehingga fitur bersama dapat melayani berbagai universitas tanpa situs terpisah untuk masing-masing kampus.",

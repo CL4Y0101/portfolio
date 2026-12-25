@@ -81,7 +81,7 @@ try {
   await check("world loading before spawn", "document.querySelector('.main-menu-root')?.dataset.state === 'entering' && document.querySelector('.world-loading').innerText.includes('Generating')");
   await waitFor("!document.querySelector('.main-menu-root')");
   await pause(700);
-  await check("spawn focus and server content", "document.activeElement.id === 'hero-title' && !document.querySelector('main').inert && document.querySelector('.spawn-hud').innerText.includes('Software Developer')");
+  await check("spawn focus and server content", "document.activeElement.id === 'hero-title' && !document.querySelector('main').inert && document.querySelector('.spawn-hud').innerText.includes('CTO')");
   await snapshot("spawn-desktop");
   await mode("full");
   for (const [index, progress] of [0.28, 0.48, 0.68, 0.88].entries()) {
