@@ -25,8 +25,8 @@ export const experience: Experience[] = [
   {
     id: "kominfo-jember",
     organization: "Dinas Komunikasi dan Informatika / Kominfo Jember",
-    role: "Internship / PKL — Sekretariat",
-    period: "Internship / PKL",
+    role: "Internship — Secretariat",
+    period: "Internship",
     location: "Jember, Indonesia",
     summary:
       "Supported digital documentation and administrative work for public communication.",

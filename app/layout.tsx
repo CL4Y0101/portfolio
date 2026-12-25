@@ -12,6 +12,7 @@ import { LocalizedText } from "@/components/ui/LocalizedText";
 import { SpotlightCursor } from "@/components/ui/SpotlightCursor";
 import { profile } from "@/data/profile";
 import { SITE_URL, withBasePath } from "@/lib/constants";
+import { languageStorageKey } from "@/lib/language";
 import "./globals.css";
 import "./narrative.css";
 import "./world-polish.css";
@@ -76,6 +77,23 @@ export const viewport: Viewport = {
   ],
 };
 
+const languageScript = `
+  (() => {
+    let language;
+    try {
+      language = localStorage.getItem(${JSON.stringify(languageStorageKey)});
+    } catch (_) {}
+    if (language !== "en" && language !== "id") {
+      const preferences = navigator.languages?.length ? navigator.languages : [navigator.language];
+      language = preferences
+        .map((locale) => locale.toLowerCase().split("-")[0])
+        .find((locale) => locale === "en" || locale === "id") || "en";
+    }
+    document.documentElement.dataset.language = language;
+    document.documentElement.lang = language;
+  })();
+`;
+
 const themeScript = `
   (() => {
     try {
@@ -100,9 +118,6 @@ const themeScript = `
         : "balanced";
       document.documentElement.dataset.motion = new URLSearchParams(location.search).get("motion") === "off" ? "off" : systemReduced && motion === "full" ? "reduced" : motion;
       document.documentElement.dataset.graphics = graphics;
-      const language = localStorage.getItem("portfolio-language") === "id" ? "id" : "en";
-      document.documentElement.dataset.language = language;
-      document.documentElement.lang = language;
     } catch (_) {}
   })();
 `;
@@ -159,6 +174,7 @@ export default function RootLayout({ children }: Readonly<{ children: ReactNode 
     <html lang="en" suppressHydrationWarning className={`${geistSans.variable} ${geistMono.variable}`}>
       <head>
         <link rel="stylesheet" href={withBasePath("/vendor/mcicons/mcicons.css")} />
+        <script dangerouslySetInnerHTML={{ __html: languageScript }} />
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdHtml }} />
       </head>

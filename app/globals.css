@@ -72,10 +72,14 @@
   --gold: #d3b58e;
 }
 
-.localized-id { display: none; }
 .localized-en { display: contents; }
-html[data-language="id"] .localized-en { display: none; }
 html[data-language="id"] .localized-id { display: contents; }
+
+/* Section styles also set display on spans. An inactive translation stays hidden. */
+html:not([data-language="id"]) .localized-id,
+html[data-language="id"] .localized-en {
+  display: none !important;
+}
 
 .cv-download-link[data-cv-language="id"] { display: none; }
 html[data-language="id"] .cv-download-link[data-cv-language="en"] { display: none; }
@@ -105,6 +109,16 @@ html[data-language="id"] .cv-download-link[data-cv-language="id"] { display: var
 .language-toggle button[aria-pressed="true"] {
   color: var(--background);
   background: var(--accent-strong);
+}
+
+.nav-controls .language-toggle {
+  background: var(--surface-strong);
+  border-radius: 8px;
+}
+
+.nav-controls .language-toggle button {
+  border-radius: 5px;
+  font-size: 0.75rem;
 }
 
 .language-toggle button:focus-visible {
@@ -2111,18 +2125,29 @@ body {
     border-color: transparent;
     box-shadow: none;
     backdrop-filter: none;
-    clip-path: inset(0 calc(50% - 32px) 0 calc(50% - 32px) round 10px);
+    clip-path: inset(0 calc(50% - 82px) 0 calc(50% - 82px) round 10px);
   }
 
   .nav-shell[data-collapsed="true"] > .site-brand,
-  .nav-shell[data-collapsed="true"] > .nav-links,
-  .nav-shell[data-collapsed="true"] > .nav-controls {
+  .nav-shell[data-collapsed="true"] > .nav-links {
     opacity: 0;
     pointer-events: none;
     transform: translateY(-6px) scale(0.97);
   }
 
+  .nav-shell[data-collapsed="true"] > .nav-controls {
+    position: absolute;
+    top: 50%;
+    left: calc(50% - 28px);
+    transform: translate(-50%, -50%);
+  }
+
+  .nav-shell[data-collapsed="true"] .nav-controls > :not(.language-toggle) {
+    display: none;
+  }
+
   .nav-shell[data-collapsed="true"] .nav-expand-button {
+    left: calc(50% + 51px);
     opacity: 1;
     pointer-events: auto;
     transform: translate(-50%, -50%) scale(1);

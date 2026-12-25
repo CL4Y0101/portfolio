@@ -177,7 +177,7 @@ export function Navbar() {
           </div>
         </div>
 
-        <div className="nav-controls" inert={isCollapsed} aria-hidden={isCollapsed || undefined}>
+        <div className="nav-controls">
           {pathname === "/" ? <button
             className="icon-button main-menu-trigger"
             type="button"

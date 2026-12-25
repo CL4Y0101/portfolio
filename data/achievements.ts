@@ -53,7 +53,7 @@ export const achievements: Achievement[] = [
 ];
 
 export const leadership = {
-  title: "Cohort Lead / Ketua Angkatan",
+  title: "Cohort Lead",
   organization: "Politeknik Negeri Jember",
   description:
     "Coordinating communication and collaboration across the Informatics Engineering cohort while balancing academic and technical project responsibilities.",
