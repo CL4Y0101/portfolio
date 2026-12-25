@@ -51,10 +51,10 @@ export const metadata: Metadata = {
       "Production web development, backend systems, cloud infrastructure, and practical software products.",
     images: [
       {
-        url: "/images/projects/kandu-production.png",
-        width: 1440,
-        height: 1000,
-        alt: "K&U Campus Platform, selected work by Aditya Fadni Athaullah",
+        url: "/images/og-image.png",
+        width: 1200,
+        height: 630,
+        alt: `Portfolio of ${profile.name}`,
       },
     ],
   },
@@ -62,7 +62,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: profileTitle,
     description: "Production web development, backend systems, cloud infrastructure, and practical software products.",
-    images: ["/images/projects/kandu-production.png"],
+    images: ["/images/og-image.png"],
   },
 };
 
@@ -123,6 +123,19 @@ const personJsonLd = {
     "@type": "CollegeOrUniversity",
     name: "Politeknik Negeri Jember",
   },
+  jobTitle: ["Open source developer", "CTO"],
+  worksFor: {
+    "@type": "Organization",
+    name: "K&U Campus Platform",
+    url: "https://campus.kandu.kr",
+  },
+  award: [
+    "1st Place, Duluin Innovation Summit 2026",
+    "2nd Place, Digitalisasi AI pada Industrialisasi, Play IT! PLUS Hackathon Deeptech, Politeknik Negeri Malang",
+    "Best Design UI/UX, Hackathon PENS 2026",
+    "Grand Finalist Top 9, GenoHack 2026 (Institut Teknologi Bandung)",
+    "Rank #1, English Proficiency Test 2025, Politeknik Negeri Jember (148/150)",
+  ],
   sameAs: [profile.github, profile.linkedin],
   knowsAbout: [
     "Next.js",
